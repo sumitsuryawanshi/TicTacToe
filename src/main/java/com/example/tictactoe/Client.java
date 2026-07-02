@@ -24,6 +24,7 @@ public class Client {
         winningStrategyTypes.add(WinningStrategyType.ROW);
         winningStrategyTypes.add(WinningStrategyType.COLUMN);
         winningStrategyTypes.add(WinningStrategyType.DIAGONAL);
+        winningStrategyTypes.add(WinningStrategyType.CORNER);
 
         GameController gameController=new GameController();
         Game game1=gameController.startGame(size,players,winningStrategyTypes);

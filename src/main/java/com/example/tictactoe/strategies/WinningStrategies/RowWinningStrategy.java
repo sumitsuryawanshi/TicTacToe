@@ -17,10 +17,11 @@ public class RowWinningStrategy implements WinningStrategy{
 //        we need the row  to update hashmap
         int row=move.getCell().getR();
         Character symbol=move.getPlayer().getSymbol().getSym();
+
         rowMap.putIfAbsent(row,new HashMap<>());
         HashMap<Character,Integer> countMap=rowMap.get(row);
-        countMap.putIfAbsent(symbol,0);
-        countMap.put(symbol, countMap.get(symbol)+1);
+
+        countMap.put(symbol, countMap.getOrDefault(symbol,0)+1);
         return countMap.get(symbol)==board.getSize();
     }
 
@@ -28,7 +29,12 @@ public class RowWinningStrategy implements WinningStrategy{
     public void handleUndo(Move move) {
         int row=move.getCell().getR();
         Character symbol=move.getPlayer().getSymbol().getSym();
-        HashMap<Character,Integer> countMap=rowMap.get(row);
-        countMap.put(symbol,countMap.get(symbol)-1);
+
+        if(rowMap.containsKey(row)){
+            HashMap<Character,Integer> countMap=rowMap.get(row);
+            if(countMap.containsKey(symbol)){
+                countMap.put(symbol, countMap.get(symbol)-1);
+            }
+        }
     }
 }

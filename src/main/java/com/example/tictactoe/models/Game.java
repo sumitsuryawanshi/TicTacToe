@@ -1,10 +1,7 @@
 package com.example.tictactoe.models;
 
 import com.example.tictactoe.exceptions.InvalidWinningStrategy;
-import com.example.tictactoe.strategies.WinningStrategies.ColumnWinningStrategy;
-import com.example.tictactoe.strategies.WinningStrategies.DiagonalWinningStrategy;
-import com.example.tictactoe.strategies.WinningStrategies.RowWinningStrategy;
-import com.example.tictactoe.strategies.WinningStrategies.WinningStrategy;
+import com.example.tictactoe.strategies.WinningStrategies.*;
 import lombok.Data;
 
 import java.util.ArrayList;
@@ -19,6 +16,7 @@ public class Game {
     private int nextPlayerIndex;
     private List<WinningStrategy> winingStrategies;
     private Player winner;
+
 
     private Game(Builder builder){
 //        Validate size and players.
@@ -35,9 +33,9 @@ public class Game {
             } else if (type==WinningStrategyType.COLUMN) {
                 this.winingStrategies.add(new ColumnWinningStrategy());
             } else if (type==WinningStrategyType.DIAGONAL) {
-                this.winingStrategies.add(new DiagonalWinningStrategy());
+                this.winingStrategies.add(new DiagonalWinningStrategy(board.getSize()));
             }else if(type==WinningStrategyType.CORNER){
-                this.winingStrategies.add(new ColumnWinningStrategy());
+                this.winingStrategies.add(new CornerWinningStrategy(board.getSize()));
             }else{
                 throw new InvalidWinningStrategy("Invalid winning strategy");
             }
@@ -58,10 +56,11 @@ public class Game {
         Cell cell=move.getCell();
         board.getGrid().get(cell.getR()).get(cell.getC()).setCellState(CellState.FILLED);
         board.getGrid().get(cell.getR()).get(cell.getC()).setSymbol(currentPlayer.getSymbol());
+
 //        Roll to the next player
         nextPlayerIndex++;
         nextPlayerIndex%=players.size();
-//        Update the move history
+//        Update the move in move history.
         movesHistory.add(move);
 //        Check the status and update the winner.
         for(WinningStrategy winningStrategy:winingStrategies){

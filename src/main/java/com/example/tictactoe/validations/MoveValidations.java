@@ -11,7 +11,7 @@ public class MoveValidations {
     public static boolean validate(Move move, Board board){
         int r=move.getCell().getR();
         int c=move.getCell().getC();
-        if(r<0 || r>board.getSize() || c<0 || c>board.getSize()){
+        if(r<0 || r>=board.getSize() || c<0 || c>=board.getSize()){
 //            throw new InvalidMoveException("Invalid move");
             System.out.println("Invalid Move, Try again!");
             return false;
