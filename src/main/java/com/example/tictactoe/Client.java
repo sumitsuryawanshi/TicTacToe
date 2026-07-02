@@ -5,9 +5,12 @@ import com.example.tictactoe.models.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class Client {
     public static void main(String[] args) {
+
+        Scanner scanner=new Scanner(System.in);
         int size=3;
 //        Player controller should be done by using user controller and should return player object.
         Player player1=new HumanPlayer("Sumit", '$');
@@ -32,6 +35,14 @@ public class Client {
             gameController.displayBoard(game1);
 //            Ask player to make the move
             gameController.makeMove(game1);
+
+            gameController.displayBoard(game1);
+
+            System.out.println("Do you want to undo? [Y/N]");
+            String input=scanner.nextLine();
+            if(input.equals("Y")){
+                gameController.undo(game1);
+            }
         }
 
         if(gameController.getGameStatus(game1).equals(GameStatus.WIN)){

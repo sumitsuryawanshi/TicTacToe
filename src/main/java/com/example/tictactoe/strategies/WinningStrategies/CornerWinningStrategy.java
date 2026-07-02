@@ -8,4 +8,9 @@ public class CornerWinningStrategy implements WinningStrategy{
     public boolean checkWinner(Board board, Move move) {
         return false;
     }
+
+    @Override
+    public void handleUndo(Move move) {
+
+    }
 }

@@ -76,6 +76,29 @@ public class Game {
         }
     }
 
+    public void undo() {
+//        Remove and get the last move from the move history.
+        Move lastMove=movesHistory.getLast();
+        movesHistory.removeLast();
+//        Update the board-> remove the move from the board.
+        Cell cell=lastMove.getCell();
+        board.getGrid().get(cell.getR()).get(cell.getC()).setCellState(CellState.EMPTY);
+        board.getGrid().get(cell.getR()).get(cell.getC()).setSymbol(null);
+//        Update the status
+        setGameStatus(GameStatus.IN_PROGRESS);
+        setWinner(null);
+
+//        Update the player index.
+        nextPlayerIndex--;
+        nextPlayerIndex%= board.getSize();
+
+//        Winning strategy mapCount.
+        for(WinningStrategy winningStrategy :winingStrategies){
+            winningStrategy.handleUndo(lastMove);
+        }
+
+    }
+
     public static class Builder{
         private int size;
         private List<Player> players;

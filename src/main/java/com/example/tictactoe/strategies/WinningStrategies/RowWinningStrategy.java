@@ -23,4 +23,12 @@ public class RowWinningStrategy implements WinningStrategy{
         countMap.put(symbol, countMap.get(symbol)+1);
         return countMap.get(symbol)==board.getSize();
     }
+
+    @Override
+    public void handleUndo(Move move) {
+        int row=move.getCell().getR();
+        Character symbol=move.getPlayer().getSymbol().getSym();
+        HashMap<Character,Integer> countMap=rowMap.get(row);
+        countMap.put(symbol,countMap.get(symbol)-1);
+    }
 }
